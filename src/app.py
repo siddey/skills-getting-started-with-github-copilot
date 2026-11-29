@@ -114,8 +114,8 @@ def unregister_from_activity(activity_name: str, email: str):
         raise HTTPException(status_code=404, detail="Activity not found")
 
     participants = activities[activity_name]["participants"]
-    if email not in participants:
-        raise HTTPException(status_code=404, detail="Participant not found")
-
-    participants.remove(email)
+    try:
+        participants.remove(email)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Participant not found") from None
     return {"message": f"Unregistered {email} from {activity_name}"}
